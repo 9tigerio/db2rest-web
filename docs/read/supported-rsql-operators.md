@@ -23,8 +23,11 @@ DB2Rest supports the following RSQL operators.
 | =in=           | in                      | 
 | =out=          | not in                  | 
 | =like=         | like                    | 
+| =ilike=        | case-insensitive like   |
 | =notlike=      | not like                |
 | =nk=           | not like                |
+| =notilike=     | case-insensitive not like |
+| =nik=          | case-insensitive not like |
 | =startWith=    | start with ex - Joy%    | 
 | =endWith=      | start with ex - %Ful    | 
 | =isnull=       | is null                 | 
