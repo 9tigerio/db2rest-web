@@ -31,6 +31,7 @@ sidebar_position: 3
 | 23. | CORS_ORIGIN_URL           | Comma seperated list of allowed Cross Origin URLs from where requests will be sent to server.           | Default: *                                                                                                                                             |  
 | 24. | CORS_HEADERS_ALLOWED           | Comma seperated list of Headers which will be allowed for the requests.           | Default: *                                                                                                                                             | 
 | 25. | CORS_METHODS_ALLOWED           | Comma seperated list of Methods which will be allowed for the requests.           | Default: `GET,POST`                                                                                                                                             | 
+| 26. | AUTO_WRAP_LIKE_WILDCARDS       | Automatically wrap `=like=`, `=ilike=`, `=notlike=` (`=nk=`), and `=notilike=` (`=nik=`) RSQL filter values with leading and trailing `%` wildcards (YAML: `db2rest.autoWrapLikeWildcards`). Set to `false` to pass patterns without wrapping. | <ul><li>true(default)</li><li>false</li></ul> |
 
 
 
