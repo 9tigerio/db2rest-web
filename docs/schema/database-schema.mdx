@@ -13,8 +13,14 @@ import TabItem from '@theme/TabItem';
 
 ## Schema Endpoint
 
-The API endpoint for viewing the schema is `/{dbId}/$schemas?columns=true`, where `dbId` is the configured database identifier.
+The API endpoint for viewing the schema is `GET /v1/rdbms/{dbId}/$schemas`, where `dbId` is the configured database identifier.
 
+### Query Parameters
+
+| Parameter | Required | Default | Description |
+|-----------|----------|---------|-------------|
+| `columns` | No | `false` | When set to `true`, includes column metadata (`name`, `pk`, `dataType`) for each table or view. |
+| `filter`  | No | `""`    | Filters results using `field==value` (case-insensitive substring match). Supported fields: `schema`, `name`, `type`. |
 
 <Tabs>
     <TabItem value="cURL" label="cURL" default>
@@ -47,22 +53,39 @@ Content-Length: 324
 
 [
     {
-        schema: "public",
-        name: "categories",
-        type: "TABLE",
-        columns: [
+        "schema": "public",
+        "name": "categories",
+        "type": "TABLE",
+        "columns": [
             {
-                name: "category_id",
-                pk: true,
-                dataType: "int4"
+                "name": "category_id",
+                "pk": true,
+                "dataType": "int4"
             },
             {
-                name: "name",
-                pk: false,
-                dataType: "varchar"
+                "name": "name",
+                "pk": false,
+                "dataType": "varchar"
             }
         ]
-    },
-    ...
+    }
 ]
 ```
+
+## Disabling the Schema Endpoint
+
+The schema metadata endpoint is **enabled by default** when nothing is configured. If you do not want to expose database table and column metadata over the REST API, you can disable it in your `application.yaml` (or `application.yml`):
+
+```yaml
+db2rest:
+  schema:
+    enabled: false
+```
+
+Alternatively, you can disable it using the `ENABLE_SCHEMA_API` environment variable:
+
+```bash
+export ENABLE_SCHEMA_API=false
+```
+
+When disabled, the `/{dbId}/$schemas` endpoint is not registered and is omitted from the OpenAPI documentation. Requests to `/v1/rdbms/{dbId}/$schemas` are no longer served by the schema metadata API.
